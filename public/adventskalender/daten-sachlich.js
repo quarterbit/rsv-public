@@ -5,13 +5,13 @@
 window.RSV_ADVENT = {
   fassung: 'sachlich',
   kicker: 'Adventskalender 2026',
-  titel: '24 Türchen zur Antwort der Stadt',
+  titel: '24 Türchen zur Stellungnahme der Stadt',
   einleitung:
-    '<p>Am 21. Oktober 2026 hat die Mobilitätsplanung der Stadt Erlangen schriftlich auf 34 Punkte unserer Unterlage für den Ortsbeirat geantwortet. Wir haben uns die Antwort Punkt für Punkt angesehen und mit den Unterlagen verglichen, die wir aus der Akteneinsicht kennen. Bis Heiligabend öffnen wir jeden Tag ein Türchen: Was schreibt die Stadt, und was sagen die Akten dazu?</p>',
+    '<p>Die Mobilitätsplanung der Stadt Erlangen hat zu 34 Punkten unserer Unterlage für den Ortsbeirat eine schriftliche Stellungnahme verfasst (Stand 21. Oktober 2026). In der Ortsbeiratssitzung am 23. Oktober wurde sie zusammengefasst vorgetragen. Wir haben sie mit den Unterlagen verglichen, die wir aus der Akteneinsicht kennen. Bis Heiligabend öffnen wir jeden Tag ein Türchen: Was schreibt die Stadt, und was sagen die Akten dazu?</p>',
   abschnitte: { stadt: 'Die Stadt schreibt', einordnung: 'Unsere Einordnung', belege: 'Fundstellen' },
-  quelleStadt: 'Rückmeldung der Mobilitätsplanung der Stadt Erlangen vom 21.10.2026',
+  quelleStadt: 'Stellungnahme der Mobilitätsplanung der Stadt Erlangen vom 21.10.2026',
   fussnote:
-    'Stand: 30.11.2026 · Grundlage: Rückmeldung der Stadt vom 21.10.2026, Niederschrift der Ortsbeiratssitzung vom 23.10.2026 und Unterlagen aus unserer Akteneinsicht. Seitenangaben nach gedruckter Seitenzählung; Werte aus Zählblättern per Bildauswertung. <a href="/akteneinsicht">Mehr zur Akteneinsicht</a>',
+    'Stand: 30.11.2026 · Grundlage: Stellungnahme der Stadt vom 21.10.2026, Niederschrift der Ortsbeiratssitzung vom 23.10.2026 und Unterlagen aus unserer Akteneinsicht. Seitenangaben nach gedruckter Seitenzählung; Werte aus Zählblättern per Bildauswertung. <a href="/akteneinsicht">Mehr zur Akteneinsicht</a>',
   urteile: {
     recht:      { label: 'Da hat die Stadt recht',   icon: '✓', farbe: '#2f6b45', hell: '#e5f1e8' },
     einig:      { label: 'Hier sind wir uns einig',  icon: '=', farbe: '#1f6b67', hell: '#e1f0ef' },
@@ -30,7 +30,7 @@ window.RSV_ADVENT = {
       zitat: 'Aktuelle Zählungen sind nur von begrenzter Relevanz, da durch den Ausbau eine deutliche Steigerung prognostiziert wird.',
       kurz: 'Dass die Förderschwelle für die Zeit nach dem Ausbau gilt, wissen wir. Uns geht es um die Größe des Sprungs.',
       text: `<p>Ein guter Radweg zieht Radverkehr an, und die 2.000 Radfahrten pro Tag aus den Förderregeln sind eine Prognosegröße, kein heutiger Messwert. So haben wir das auch in unserer Unterlage geschrieben.</p>
-<p>Heute werden auf dem Korridor und in Tennenlohe zwischen 500 und 1.000 Radfahrten pro Tag gezählt. Für den Abschnitt zwischen Tennenlohe und Erlangen-Süd geht die Planung von über 8.500 aus. Eine Prognose darf optimistisch sein. Wenn sie aber beim Acht- bis Siebzehnfachen der Messungen liegt, muss sie erklären, woher der Zuwachs kommen soll. Diese Erklärung fehlt in der Antwort der Stadt.</p>`,
+<p>Heute werden auf dem Korridor und in Tennenlohe zwischen 500 und 1.000 Radfahrten pro Tag gezählt. Für den Abschnitt zwischen Tennenlohe und Erlangen-Süd geht die Planung von über 8.500 aus. Eine Prognose darf optimistisch sein. Wenn sie aber beim Acht- bis Siebzehnfachen der Messungen liegt, muss sie erklären, woher der Zuwachs kommen soll. Diese Erklärung fehlt in der Stellungnahme der Stadt.</p>`,
       belege: [
         'Unsere Unterlage für den Ortsbeirat, Stand 09.10.2026, S. 9',
         'Vorplanung (Erläuterungsbericht Lph 2, 14.02.2025), S. 16: „über 8.500 Radfahrenden am Tag“',
@@ -94,7 +94,7 @@ window.RSV_ADVENT = {
       text: `<p>Nach den Zahlen der Stadt liegen die stärksten Zählstellen in Nürnberg am Plärrer und am Pegnitzradweg Richtung Fürth bei 2.300 und 2.700 Radfahrten pro Tag, die Dürrenhofstraße bei rund 2.600. In Fürth erreicht der Pegnitzradweg etwa 2.500. Wir sprechen deshalb von den stärksten innerstädtischen Zählstellen, nicht von einer einzelnen.</p>
 <p>An der Sache ändert das nichts. Für Tennenlohe, einen Ortsteil am Stadtrand, werden über 8.500 Radfahrten pro Tag angenommen. Das ist mehr als das Dreifache dessen, was die stärksten Radachsen in Nürnberg und Fürth heute erreichen. Darüber liegen in der ganzen Region nur die Hauptachsen der Erlanger Innenstadt: Nürnberger Straße 4.100 bis 6.000, Wöhrmühle 3.900 bis 4.500.</p>`,
       belege: [
-        'Rückmeldung der Stadt, Nr. 3 (Werte der Stadt)',
+        'Stellungnahme der Stadt, Nr. 3 (Werte der Stadt)',
         'Eigene Auswertung Eco-Counter: Dürrenhofstraße 2025 im Mittel 2.236, Pegnitz-Radweg 2026 im Mittel 2.687'
       ]
     },
@@ -106,14 +106,14 @@ window.RSV_ADVENT = {
       lfd: [],
       zitat: null,
       ohneZitat: 'Nichts.',
-      kurz: 'Alle Zählungen direkt an der geplanten Trasse liegen zwischen 500 und 1.000 Radfahrten pro Tag, auch die der Stadt. Die schriftliche Antwort geht darauf nicht ein.',
+      kurz: 'Alle Zählungen direkt an der geplanten Trasse liegen zwischen 500 und 1.000 Radfahrten pro Tag, auch die der Stadt. Die schriftliche Stellungnahme geht darauf nicht ein.',
       text: `<p>Wir haben zwischen Juli und Oktober 2026 siebenmal nach der FGSV-Methodik gezählt. An sonnigen Spitzentagen ergibt das hochgerechnet 800 bis 1.260 Radfahrten pro Tag, aufs Jahr umgerechnet rund 570. Auch die Stadt selbst hat Zahlen aus Tennenlohe:</p>
 <ul>
 <li>Knotenzählung am Wetterkreuz, 12.12.2024: im Leitensteig 133 Radfahrten in sechs Zählstunden</li>
 <li>Begleitweg an der B4, 28.10.2025: 894 Radfahrten pro Tag</li>
 <li>Verkehrsentwicklungsplan 2019: Branderweg rund 1.000 Radfahrten pro Tag</li>
 </ul>
-<p>In der schriftlichen Rückmeldung kommen diese Zahlen nicht vor. In der Ortsbeiratssitzung am 23. Oktober wurde die Stellungnahme der Stadt dann so zusammengefasst: Die Mobilitätsplaner „bestätigen die heutigen Werte von 570 R/d“, halten an einer Verachtfachung aber „nicht mehr unbedingt“ fest und gehen jetzt von einer Vervierfachung aus. Viermal 570 sind rund 2.300. Das läge nur knapp über der Förderschwelle von 2.000 und weit unter den 8.500, mit denen die Förderung begründet wurde. Welche Zahl gilt jetzt? Das würden wir gern schriftlich erfahren.</p>`,
+<p>In der schriftlichen Stellungnahme kommen diese Zahlen nicht vor. In der Ortsbeiratssitzung am 23. Oktober wurde die Stellungnahme der Stadt dann so zusammengefasst: Die Mobilitätsplaner „bestätigen die heutigen Werte von 570 R/d“, halten an einer Verachtfachung aber „nicht mehr unbedingt“ fest und gehen jetzt von einer Vervierfachung aus. Viermal 570 sind rund 2.300. Das läge nur knapp über der Förderschwelle von 2.000 und weit unter den 8.500, mit denen die Förderung begründet wurde. Welche Zahl gilt jetzt? Das würden wir gern schriftlich erfahren.</p>`,
       belege: [
         'Unsere Zählprotokolle, Juli bis Oktober 2026',
         'Zählblatt Knoten 907 vom 12.12.2024 (Akteneinsicht; Werte per Bildauswertung)',
@@ -173,7 +173,7 @@ window.RSV_ADVENT = {
         'Vorplanung, S. 81–82 (Knotenpunkt Wetterkreuz/Reutleser Weg/Leitensteig, Abbildung 29) und S. 10 (Verlustzeiten)',
         'Verwaltungsvereinbarung Radschnellwege, Art. 3 Abs. 1 b (Knotenpunkte mit keinen oder nur geringen Wartezeiten)',
         'Beschluss 613/335/2025, UVPA 24.06.2025, Protokollvermerk, S. 7',
-        'Rückmeldung der Stadt, Nr. 21'
+        'Stellungnahme der Stadt, Nr. 21'
       ]
     },
     {
@@ -198,15 +198,15 @@ window.RSV_ADVENT = {
       urteil: 'offen',
       lfd: [13],
       zitat: 'Die Länge des Abschnitts von Wetterkreuz bis SV Tennenlohe beträgt 1,15 km, davon wird der Standard lediglich auf knapp 200 m unterschritten.',
-      kurz: 'Die 200 Meter stimmen. Was dort geplant ist, steht nicht in der Antwort.',
+      kurz: 'Die 200 Meter stimmen. Was dort geplant ist, steht nicht in der Stellungnahme.',
       text: `<p>Die „knapp 200 m“ liegen in der Sebastianstraße zwischen Branderweg und Heuweg. Dort soll der Radverkehr in beide Richtungen auf einem Radweg von knapp 3,00 m fahren, die Standardbreite wären 4,00 m. An der Kreuzung mit der Straße An der Wied wird er „aufgrund der Flächenverhältnisse auf 2,55 m verengt“. Der Grund sind die Bäume am Löschweiher und am Skulpturenpark. Dass sie stehen bleiben sollen, finden wir richtig.</p>
 <p>Für einen eigenen Gehweg reicht der Platz dort allerdings nicht mehr. Vor dem Heuweg entsteht die StUB-Haltestelle Tennenlohe Nord, und „aufgrund des beengten Straßenquerschnitts wird der Fußverkehr in diesem Bereich über die Haltestelle geführt“. Wer hier zu Fuß geht, geht künftig über den Bahnsteig.</p>
-<p>In der Ortsbeiratssitzung am 23. Oktober hieß es in der Zusammenfassung der städtischen Stellungnahme, die Gehwegbreite von 2 bis 2,5 m werde „durchgehend eingehalten“. Für die Sebastianstraße beschreibt die Vorplanung etwas anderes, und im Branderweg nördlich der Herringstraße bleibt die Ostseite ganz ohne Gehweg (Türchen 13). Die Engstelle von 2,55 m erwähnt die Rückmeldung nicht. Laut Beschlussvorlage wird „geprüft, ob es Möglichkeiten zur Verbreiterung gibt“. Das Ergebnis würden wir gern erfahren.</p>`,
+<p>In der Ortsbeiratssitzung am 23. Oktober hieß es in der Zusammenfassung der städtischen Stellungnahme, die Gehwegbreite von 2 bis 2,5 m werde „durchgehend eingehalten“. Für die Sebastianstraße beschreibt die Vorplanung etwas anderes, und im Branderweg nördlich der Herringstraße bleibt die Ostseite ganz ohne Gehweg (Türchen 13). Die Engstelle von 2,55 m erwähnt die Stellungnahme nicht. Laut Beschlussvorlage wird „geprüft, ob es Möglichkeiten zur Verbreiterung gibt“. Das Ergebnis würden wir gern erfahren.</p>`,
       belege: [
         'Vorplanung, S. 89–90',
         'Beschlussvorlage 613/335/2025 (UVPA, 24.06.2025), S. 3',
         'Niederschrift der Sitzung des Ortsbeirats Tennenlohe vom 23.10.2026, S. 4',
-        'Rückmeldung der Stadt, Nr. 13'
+        'Stellungnahme der Stadt, Nr. 13'
       ]
     },
     {
@@ -227,7 +227,7 @@ window.RSV_ADVENT = {
         'Eigene Videodokumentation der Trasse',
         'Vorplanung, S. 87 (Schutzstreifen 0,50–1,0 m, fehlender Gehweg auf der Ostseite) und S. 16 (Prognose über 8.500 zwischen Tennenlohe und Erlangen-Süd)',
         'Eigene Rechnung: rund 8 % des Tagesverkehrs in der Spitzenstunde, abgeleitet aus unserer Zählung im Leitensteig am 27.07.2026 (201 Radfahrten zwischen 7 und 9 Uhr bei hochgerechnet rund 1.256 am Tag)',
-        'Rückmeldung der Stadt, Nr. 12'
+        'Stellungnahme der Stadt, Nr. 12'
       ]
     },
     {
@@ -268,7 +268,7 @@ window.RSV_ADVENT = {
         'Vorplanung, S. 25 und S. 84 (Schulwegeachse), S. 85 (Bevorrechtigung am Knoten Herringstraße/Branderweg), S. 48 (Siedlungsentwicklung: „keine nennenswerten Unterschiede“ zwischen den Varianten)',
         'VEP Erlangen, Meilenstein F – Fuß- und Radverkehr (Dez. 2019), S. 87–88',
         'Vorplanung, S. 40 (Tabelle 4: Bewertungskriterien)',
-        'Rückmeldung der Stadt, Nr. 33; unsere Unterlage für den Ortsbeirat, Kap. 7.1',
+        'Stellungnahme der Stadt, Nr. 33; unsere Unterlage für den Ortsbeirat, Kap. 7.1',
         'Querungen im Leitensteig: eigene Ortskenntnis und Videodokumentation'
       ]
     },
@@ -443,10 +443,10 @@ window.RSV_ADVENT = {
       text: `<p>Die Verbindungen nach Eltersdorf und ins Gewerbegebiet stehen im Radzielnetz 2024 als Radvorrangroute, die nach Großgründlach als Nebenroute. In Reutles sind P+R und ein Fahrradparkhaus geplant, an den Tennenloher Haltestellen Abstellanlagen für Räder. All das halten wir für richtig.</p>
 <p>Umgesetzt wird es aber nur, „wenn es der städtische Haushalt zulässt“. Wie es um diesen Haushalt steht, ist bekannt. In der Ortsbeiratssitzung am 23. Oktober wurde aus dem Stadtrat darauf hingewiesen, dass selbst der Abruf der Förderung für die Radschnellverbindung von der Haushaltslage abhängt, und die sei „momentan sehr angespannt“. In derselben Sitzung ging es um den Sparvorschlag, die Ortsbeiräte abzuschaffen. Wir rechnen deshalb damit, dass die Alltagswege um Tennenlohe noch lange auf sich warten lassen.</p>
 <p>Die Radschnellverbindung dagegen bindet Geld auf Jahrzehnte. Die Nutzen-Kosten-Analyse setzte 2021 für den ganzen Korridor rund 29 Mio. € an, davon 2,5 Mio. € für alle Bauwerke zusammen. Inzwischen schätzt die Vorplanung allein die Querung der Südkreuzung auf 16,6 bis 19,7 Mio. € netto. Ob und mit welcher Quote der Bau nach 2030 gefördert wird, ist offen (Türchen 16). Wird gebaut, kommt in jedem Fall der Unterhalt dazu, denn der Bund fördert nur Planung und Bau. Beleuchtung, Winterdienst und Instandhaltung zahlen die Städte selbst, dauerhaft, und das ist sogar Bedingung der Förderung. Die Nutzen-Kosten-Analyse rechnet dafür mit 2,5 % der Baukosten im Jahr, für den Korridor rund 618.000 €. Über 25 Jahre sind das rund 15,5 Mio. €.</p>
-<p>Jeder Euro, der dort gebunden ist, fehlt für die Wege, bei denen wir uns einig sind. Deshalb bleibt unsere Bitte an die Stadt: zuerst die Alltagswege. Sie helfen Schülern, Pendlern und Beschäftigten sofort, kosten einen Bruchteil und bringen keinen Konflikt in den Ortskern. Eine Radschnellverbindung durch den Ortskern, bei der Förderung, Standard und Nachfrage offen sind, darf ihnen nicht das Geld nehmen. Wir danken der Mobilitätsplanung für die ausführliche Antwort und bleiben im Gespräch.</p>
+<p>Jeder Euro, der dort gebunden ist, fehlt für die Wege, bei denen wir uns einig sind. Deshalb bleibt unsere Bitte an die Stadt: zuerst die Alltagswege. Sie helfen Schülern, Pendlern und Beschäftigten sofort, kosten einen Bruchteil und bringen keinen Konflikt in den Ortskern. Eine Radschnellverbindung durch den Ortskern, bei der Förderung, Standard und Nachfrage offen sind, darf ihnen nicht das Geld nehmen. Wir danken der Mobilitätsplanung für die ausführliche Stellungnahme und bleiben im Gespräch.</p>
 <p><strong>Alle Türchen im Überblick:</strong></p>`,
       belege: [
-        'Rückmeldung der Stadt, Nr. 30 und Nr. 34',
+        'Stellungnahme der Stadt, Nr. 30 und Nr. 34',
         'Radzielnetz der Stadt Erlangen (Beschlussvorlage 613/305/2024)',
         'Niederschrift der Sitzung des Ortsbeirats Tennenlohe vom 23.10.2026, S. 4 (TOP 3 und TOP 4)',
         'Nutzen-Kosten-Analyse (30.04.2021), S. 12 (Betrieb und Unterhalt: 2,5 % der Baukosten, 618.000 € pro Jahr; Nutzungsdauer Fahrweg 25 Jahre) und S. 14–15 (Investitionskosten 29,2 Mio. €)',

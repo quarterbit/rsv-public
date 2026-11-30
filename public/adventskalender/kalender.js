@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Adventskalender „Antwort der Stadt“ — Komponente
+   Adventskalender „Stellungnahme der Stadt“ — Komponente
    Erwartet window.RSV_ADVENT (Inhalte aus daten-*.js) und optional
    window.RSV_ADVENT_KONFIG = { ziel, sperre, jahr, vorschau, zeitUrl, zeitlimit }.
    - ziel:      CSS-Selektor des Containers (Standard: #rsv-adventskalender)
