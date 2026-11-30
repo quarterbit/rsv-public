@@ -507,3 +507,6 @@
   .ak-fluegel, .ak-front, .ak-hinweis { transition: none; }
   .ak-dialog[open], .ak-tuer.ak-wackeln .ak-fluegel { animation: none; }
 }
+
+/* Platzhalter, bis die Serverzeit da ist (meist nur Sekundenbruchteile) */
+.rsv-ak .ak-laden { margin: 1rem 0; color: #5a6472; font-size: 0.95rem; }

@@ -1,18 +1,24 @@
 /* ==========================================================================
    Adventskalender „Antwort der Stadt“ — Komponente
    Erwartet window.RSV_ADVENT (Inhalte aus daten-*.js) und optional
-   window.RSV_ADVENT_KONFIG = { ziel, sperre, jahr }.
-   - ziel:   CSS-Selektor des Containers (Standard: #rsv-adventskalender)
-   - sperre: true = Türchen öffnen sich erst an ihrem Datum (Dezember)
-   - jahr:   Advents-Jahr für die Sperre
-   URL-Parameter ?vorschau hebt die Sperre auf; #tuer-7 öffnet Türchen 7.
+   window.RSV_ADVENT_KONFIG = { ziel, sperre, jahr, vorschau, zeitUrl, zeitlimit }.
+   - ziel:      CSS-Selektor des Containers (Standard: #rsv-adventskalender)
+   - sperre:    true = Türchen öffnen sich erst an ihrem Datum (Dezember)
+   - jahr:      Advents-Jahr für die Sperre
+   - vorschau:  Schlüsselwort; ?vorschau=<Schlüsselwort> hebt die Sperre auf.
+                Ohne Schlüsselwort gibt es bei aktiver Sperre keine Vorschau.
+   - zeitUrl:   Adresse auf dem eigenen Server, deren Date-Header die Uhrzeit
+                liefert (Standard: die aktuelle Seite). Siehe „Zeit“ unten.
+   - zeitlimit: Wartezeit auf den Server in ms (Standard 4000), danach gilt
+                ersatzweise die Uhr des Besuchers.
+   #tuer-7 öffnet Türchen 7.
    ========================================================================== */
 (function () {
   'use strict';
 
   var DATEN = window.RSV_ADVENT;
   var KONFIG = Object.assign(
-    { ziel: '#rsv-adventskalender', sperre: false, jahr: 2026 },
+    { ziel: '#rsv-adventskalender', sperre: false, jahr: 2026, vorschau: null, zeitUrl: null, zeitlimit: 4000 },
     window.RSV_ADVENT_KONFIG || {}
   );
   var wurzel = document.querySelector(KONFIG.ziel);
@@ -23,7 +29,9 @@
   var ANORDNUNG = [13, 7, 21, 2, 18, 10, 5, 24, 15, 1, 9, 20, 3, 16, 12, 6, 22, 11, 19, 4, 14, 8, 23, 17];
 
   var params = new URLSearchParams(window.location.search);
-  var vorschau = params.has('vorschau');
+  // Ohne Sperre reicht ?vorschau; mit Sperre nur mit dem konfigurierten Schlüsselwort.
+  var vorschau = params.has('vorschau') &&
+    (!KONFIG.sperre || (KONFIG.vorschau != null && params.get('vorschau') === String(KONFIG.vorschau)));
   var imIframe = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
   var wenigBewegung = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var speicherSchluessel = 'rsv-advent-' + KONFIG.jahr + '-' + DATEN.fassung;
@@ -60,11 +68,53 @@
     e.style.setProperty('--u-hell', u.hell);
   }
   function datumText(nr) { return nr + '. Dezember'; }
+
+  // ---------- Zeit ----------
+  // Die Sperre richtet sich nicht nach der Uhr des Besuchers, sondern nach der
+  // Uhr des Webservers: Jede HTTP-Antwort trägt einen Date-Header, den wir mit
+  // einer kleinen HEAD-Anfrage an die eigene Seite abholen. Daraus ergibt sich
+  // ein Versatz zur lokalen Uhr, der für die Dauer des Besuchs gilt (so läuft
+  // die Zeit weiter und ein Türchen geht um Mitternacht auf). Maßgeblich ist
+  // das Datum in Deutschland (Europe/Berlin). Antwortet der Server nicht
+  // rechtzeitig, gilt ersatzweise die Uhr des Besuchers.
+  var zeitVersatz = 0;        // Serverzeit minus lokale Zeit, in ms
+  var zeitQuelle = 'lokal';   // 'server' oder 'lokal'
+  function jetzt() { return new Date(Date.now() + zeitVersatz); }
+  function berlinDatum(d) {
+    try {
+      var teile = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d);
+      var o = {};
+      teile.forEach(function (p) { if (p.type !== 'literal') o[p.type] = Number(p.value); });
+      if (o.year && o.month && o.day) return { j: o.year, m: o.month, t: o.day };
+    } catch (e) { /* unten der Ersatz */ }
+    var u = new Date(d.getTime() + 3600000); // MEZ = UTC+1; im Dezember gibt es keine Sommerzeit
+    return { j: u.getUTCFullYear(), m: u.getUTCMonth() + 1, t: u.getUTCDate() };
+  }
   function istVerfuegbar(nr) {
     if (!KONFIG.sperre || vorschau) return true;
-    var heute = new Date();
-    return heute >= new Date(KONFIG.jahr, 11, nr);
+    var d = berlinDatum(jetzt());
+    if (d.j !== KONFIG.jahr) return d.j > KONFIG.jahr;
+    return d.m === 12 && d.t >= nr;
   }
+  function holeServerzeit(fertig) {
+    var erledigt = false;
+    function ende() { if (!erledigt) { erledigt = true; fertig(); } }
+    if (!KONFIG.sperre || vorschau || typeof window.fetch !== 'function') return ende();
+    var timer = setTimeout(ende, KONFIG.zeitlimit);
+    var url = KONFIG.zeitUrl || window.location.pathname;
+    url += (url.indexOf('?') >= 0 ? '&' : '?') + 'zeit=' + Date.now(); // Cache umgehen
+    fetch(url, { method: 'HEAD', cache: 'no-store', credentials: 'omit' })
+      .then(function (antwort) {
+        var kopf = antwort.headers.get('Date');
+        var ms = kopf ? Date.parse(kopf) : NaN;
+        var alter = Number(antwort.headers.get('Age')) || 0; // falls ein Zwischenspeicher geantwortet hat
+        if (!isNaN(ms)) { zeitVersatz = ms + alter * 1000 - Date.now(); zeitQuelle = 'server'; }
+      })
+      .catch(function () { /* Ersatz: lokale Uhr */ })
+      .then(function () { clearTimeout(timer); ende(); });
+  }
+  // Zum Nachsehen in der Browserkonsole: RSV_ADVENT_ZEIT.quelle, RSV_ADVENT_ZEIT.jetzt()
+  window.RSV_ADVENT_ZEIT = { jetzt: jetzt, get quelle() { return zeitQuelle; }, get versatzMs() { return zeitVersatz; } };
   var ZAHLWORTE = ['keinem', 'einem', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf'];
   function zahlwort(n) { return ZAHLWORTE[n] || String(n); }
   // {{anzahl:a,b}} → Anzahl der Türchen mit Urteil a oder b (als Zahlwort)
@@ -80,8 +130,14 @@
     return lfd.length === 1 ? 'Nr. ' + lfd[0] : 'Nr. ' + lfd.slice(0, -1).join(', ') + ' und ' + lfd[lfd.length - 1];
   }
 
-  // ---------- Grundgerüst ----------
+  // Erst die Serverzeit holen, dann aufbauen. So erscheint kein Türchen
+  // kurz offen, nur weil die Uhr des Besuchers vorgeht.
   wurzel.classList.add('rsv-ak');
+  wurzel.innerHTML = '<p class="ak-laden" role="status">Der Kalender wird geladen …</p>';
+  holeServerzeit(aufbauen);
+
+  function aufbauen() {
+  // ---------- Grundgerüst ----------
   wurzel.innerHTML = '';
   var brett = el('section', 'ak-brett');
   brett.setAttribute('aria-label', DATEN.titel);
@@ -353,4 +409,17 @@
   if (treffer && tueren[Number(treffer[1])] && istVerfuegbar(Number(treffer[1]))) {
     oeffne(Number(treffer[1]), { sofort: true });
   }
+
+  // ---------- Tageswechsel ----------
+  // Bleibt die Seite über Mitternacht offen, wird das nächste Türchen frei,
+  // ohne dass neu geladen werden muss.
+  if (KONFIG.sperre && !vorschau) {
+    setInterval(function () {
+      DATEN.tueren.forEach(function (t) {
+        var b = tuerElement(t.nr);
+        if (b) aktualisiereTuer(b, t);
+      });
+    }, 60000);
+  }
+  } // Ende aufbauen()
 })();
